@@ -1,0 +1,20 @@
+{
+  "theme": "Dark",
+  "theme_dark": "omp-terminal",
+  "theme_light": "classic",
+  "cursor": {
+    "trail": "comet",
+    "pulse": "ripple"
+  },
+  "font_size": 19,
+  "ui_font_size": 17,
+  "font_family": "Maple Mono NF CN",
+  "material": "Solid",
+  "surface_headings": "Sized",
+  "surface_md_colors": "Theme",
+  "surface_fold_thinking": true,
+  "surface_chat": "Console",
+  "chat_width": "Full",
+  "density": "Compact",
+  "agent_command": "omp"
+}

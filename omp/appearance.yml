@@ -1,0 +1,9 @@
+symbolPreset: nerd
+composer:
+  shape: box
+tui:
+  resizeScrollback: rebuild
+startup:
+  quiet: false
+  changelogMode: summary
+  setupWizard: true

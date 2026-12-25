@@ -1,0 +1,11 @@
+# 只允许发布列出的配置，避免收进本机备份、快捷方式或会话文件。
+*
+!/.gitignore
+!/README.md
+!/install.ps1
+!/omp/
+!/omp/appearance.yml
+!/tern/
+!/tern/settings.json
+!/tern/themes/
+!/tern/themes/omp-terminal.css

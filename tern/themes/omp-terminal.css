@@ -1,0 +1,879 @@
+:root {
+	color-scheme: dark;
+
+	/* Pure neutral dark canvas (matches Windows Terminal #0c0c0c, zero color cast) */
+	--tv-bg: #0c0c0c;
+	--bg-1: #0c0c0c;
+	--tn-bg-2: #0a0a0a;
+	--bg-2: #111214;
+	--bg-4: #151619;
+	--bg-5: #1b1d22;
+	--bg-6: #23262d;
+
+	/* Crisp neutral foreground text */
+	--tv-fg: #dcdcdc;
+	--t1: #dcdcdc;
+	--t2: #a0a6b0;
+	--t3: #7d8590;
+	--t4: #565d68;
+
+	/* Accent & cursor */
+	--accent: #00b4ff;
+	--accent-ink: #00b4ff;
+	--tv-cur: #00b4ff;
+	--tv-cur-ink: #0c0c0c;
+
+	/* Semantic status colors */
+	--ok: #25e17b;
+	--warn: #f6c144;
+	--bad: #ff5963;
+
+	/* Vivid 16-color ANSI palette (matches omp titanium in Windows Terminal) */
+	--ansi0: #2b2f36;
+	--ansi1: #ff5963;
+	--ansi2: #00ff88;
+	--ansi3: #f6c144;
+	--ansi4: #00b4ff;
+	--ansi5: #df9eff;
+	--ansi6: #13d1cd;
+	--ansi7: #cccccc;
+	--ansi8: #767d8a;
+	--ansi9: #ff7b86;
+	--ansi10: #5efca9;
+	--ansi11: #ffd966;
+	--ansi12: #58c7ff;
+	--ansi13: #ebb8ff;
+	--ansi14: #6ef0ea;
+	--ansi15: #f5f5f5;
+
+	/* OMP chat & syntax tokens */
+	--omp-mdHeading: #00b4ff;
+	--omp-mdCode: #00ff88;
+	--omp-mdCodeBlock: #d4d4d4;
+	--omp-mdCodeBlockBorder: #363b44;
+	--omp-mdLink: #38bdf8;
+	--omp-mdLinkUrl: #52a9d6;
+	--omp-mdListBullet: #00b4ff;
+	--omp-mdQuote: #a0a6b0;
+	--omp-mdQuoteBorder: #4b5563;
+	--omp-toolDiffAdded: #25e17b;
+	--omp-toolDiffRemoved: #ff5963;
+	--omp-thinkingText: #8b949e;
+
+	--omp-syntaxKeyword: #df9eff;
+	--omp-syntaxFunction: #00ff88;
+	--omp-syntaxString: #f6c144;
+	--omp-syntaxNumber: #ff9457;
+	--omp-syntaxType: #00b4ff;
+	--omp-syntaxOperator: #13d1cd;
+	--omp-syntaxComment: #6e7681;
+	--omp-syntaxVariable: #e6ebf2;
+	--omp-syntaxPunctuation: #9ea5b0;
+
+	/* Code block highlighter tokens (highlight.css) */
+	--tk-keyword: #df9eff;
+	--tk-function: #00ff88;
+	--tk-string: #f6c144;
+	--tk-number: #ff9457;
+	--tk-constant: #ffd966;
+	--tk-type: #00b4ff;
+	--tk-operator: #13d1cd;
+	--tk-property: #7dd3fc;
+	--tk-comment: #6e7681;
+	--tk-variable: #e6ebf2;
+	--tk-punct: #9ea5b0;
+}
+
+/* Match omp TUI colorfulMarkdown hierarchy inside Tern native chat
+   (omp styles.ts: h1=ansi5, h2=ansi3, h3=ansi4, strong/em=ansi5, code=ansi2, th=ansi3) */
+.sf-md .md h1 {
+	color: #e090ff;
+}
+
+.sf-md .md h2 {
+	color: #f6c144;
+}
+
+.sf-md .md h3 {
+	color: #00b4ff;
+}
+
+.sf-md .md h4,
+.sf-md .md h4.h5 {
+	color: #13d1cd;
+}
+
+.sf-md .md strong {
+	color: #df9eff;
+	font-weight: 650;
+}
+
+.sf-md .md em {
+	color: #d08cf5;
+}
+
+.sf-md .md :is(h1, h2, h3, h4, th) strong {
+	color: inherit;
+}
+
+.sf-md .md :not(pre) > code {
+	color: #00ff88;
+}
+
+.sf-md .md strong :not(pre) > code,
+.sf-md .md strong > code {
+	color: #00ff88;
+}
+
+.sf-md .md .sf-t-path.sf-link {
+	color: #00ff88;
+	font-weight: 550;
+}
+
+.sf-md .md .sf-t-path.sf-link :is(.dir, .ln) {
+	color: #4fd996;
+	font-weight: 400;
+}
+
+.sf-md .md th {
+	color: #f6c144;
+	font-weight: 650;
+	border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.sf-md .md td {
+	border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+.sf-md .md ul li::marker {
+	color: #00b4ff;
+}
+
+.sf-md .md ol li::marker {
+	color: #f6c144;
+}
+
+.sf-md .md a {
+	color: #38bdf8;
+}
+
+/* Restore Tern's original Reader composer dock while keeping the Console transcript above. */
+@scope (.sf-dock.sf-chat-console) {
+	:scope {
+		--rd-ring: light-dark(var(--l3), var(--l2));
+		--rd-line: light-dark(var(--l2), var(--l1));
+		--rd-measure: 880px;
+		--rd-composer: calc(var(--rd-measure) - 144px);
+		padding-top: 24px;
+		font-family: var(--sans);
+		letter-spacing: normal;
+	}
+	:scope.sf-width-wide {
+		--rd-measure: 1000px;
+	}
+	:scope.sf-width-full {
+		--rd-measure: 100%;
+		--rd-composer: max(calc(100% - 144px), 736px);
+	}
+
+	/* HUD, queue, tray, and dock dialog alignment */
+	:scope > .sf-col:not([data-role]) > :not([data-role^='omp.editor']) {
+		align-self: center;
+		width: calc(100% - 32px);
+		max-width: calc(var(--rd-composer) - 16px);
+	}
+	:scope .sf-col[data-role='omp.dock.dialog'],
+	:scope > .sf-col:not([data-role]) > .sf-col[data-role='omp.dock.dialog'] {
+		width: calc(100% - 24px);
+		max-width: var(--rd-composer);
+		margin: 0 auto 8px;
+		border-radius: 22px;
+		background: var(--composer-face);
+		backdrop-filter: var(--composer-filter);
+		-stencil-rim: var(--rim);
+		box-shadow: var(--pop-shadow);
+	}
+	:scope
+		:is(
+			.sf-row[data-role='omp.hud.activity'],
+			.sf-col[data-role='omp.hud.jobs'],
+			.sf-col[data-role='omp.queue'],
+			.sf-row[data-role='omp.hud'],
+			.sf-col[data-role='omp.tray'],
+			.sf-row[data-role='omp.track'],
+			.sf-row[data-role='omp.errorBanner'],
+			[data-role^='omp.widget.']
+		),
+	:scope > .sf-col[data-role='omp.hud.status'] {
+		align-self: center;
+		width: calc(100% - 32px);
+		max-width: calc(var(--rd-composer) - 16px);
+		margin-left: auto;
+		margin-right: auto;
+	}
+	:scope .sf-row[data-role='omp.hud.activity'],
+	:scope > .sf-col[data-role='omp.hud.status'] {
+		min-height: 26px;
+		margin-top: 0;
+		margin-bottom: 4px;
+		gap: 12px;
+	}
+	:scope .sf-col[data-role='omp.hud.jobs'] {
+		--job-trunk: 8px;
+		margin-top: 0;
+		margin-bottom: 4px;
+	}
+	:scope .sf-row[data-role='omp.hud.activity']:has(+ .sf-col[data-role='omp.hud.jobs']) {
+		margin-bottom: 0;
+	}
+	:scope .sf-row:is([data-role='omp.working'], [data-role='omp.hint.retry']) {
+		height: 26px;
+		padding: 0 2px;
+		gap: 6px;
+		font: 13px/1 var(--sans);
+		color: var(--t3);
+	}
+	:scope [data-role='omp.working'] :is(.sf-shimmer, [data-role='omp.working.label']) {
+		font: 13px/26px var(--sans);
+	}
+	:scope [data-role='omp.working'] .sf-elapsed {
+		font: 12px/26px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	:scope [data-role='omp.hud.activity'] .sf-ck-pill {
+		height: 24px;
+		gap: 4px;
+		padding: 0 6px;
+		border-radius: 6px;
+		font: 13px/1 var(--sans);
+		letter-spacing: -0.003em;
+	}
+
+	/* Floating rounded Reader composer card */
+	:scope .sf-col[data-role='omp.editor'],
+	:scope .sf-col[data-role^='omp.editor.'] {
+		align-self: center;
+		width: calc(100% - 24px);
+		max-width: var(--rd-composer);
+		--bud-at: 22px;
+		margin: 0 auto 10px;
+		min-height: 44px;
+		padding: 14px 12px 10px 18px;
+		gap: 8px;
+		border-radius: 22px;
+		background: var(--composer-face);
+		backdrop-filter: var(--composer-filter);
+		-stencil-rim: var(--rim);
+		--composer-shadow: var(--pop-shadow);
+		box-shadow: var(--composer-shadow);
+		animation-name: omp-reader-droplet;
+		transition:
+			box-shadow 0.3s var(--ease),
+			padding 0.32s var(--ease),
+			gap 0.32s var(--ease),
+			border-radius var(--rd-glide);
+	}
+	:scope .sf-col[data-role='omp.editor']::before,
+	:scope .sf-col[data-role^='omp.editor.']::before {
+		display: block;
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		z-index: -1;
+		background: light-dark(
+			radial-gradient(120% 90% at 22% -30%, var(--composer-specular), transparent 55%),
+			none
+		);
+	}
+	:scope .sf-col[data-role='omp.editor.btw'] {
+		box-shadow:
+			0 0 0 1px var(--accent-ring),
+			0 0 0 4px var(--accent-border),
+			var(--composer-shadow);
+	}
+	:scope .sf-col[data-role='omp.editor.ask'] {
+		--ask-t: 16px;
+		--ask-x: 10px;
+		gap: 12px;
+		padding: var(--ask-t) var(--ask-x) 0;
+	}
+	:scope .sf-col[data-role='omp.editor.ask.hidden'] {
+		min-height: 44px;
+		padding: 6px 8px 6px 18px;
+		gap: 0;
+	}
+	:scope .sf-col[data-role^='omp.editor.ask'] > .sf,
+	:scope .sf-col[data-role^='omp.editor.ask'] > .sf-row[data-role='omp.actions']:last-child {
+		width: auto;
+		margin-left: 0;
+	}
+	:scope.sf-fresh:not(.sf-folded) .sf-col[data-role^='omp.editor'] {
+		--sf-draft-share: 0.3;
+		--bud-at: 26px;
+		padding: 18px 14px 12px 22px;
+		border-radius: 26px;
+	}
+	:scope.sf-folded .sf-col[data-role^='omp.editor'] {
+		min-height: 36px;
+		padding: 6px 12px 6px 18px;
+		gap: 0;
+	}
+	:scope.sf-folded .sf-col[data-role^='omp.editor']::before {
+		background: none;
+	}
+
+	/* Context meter hairline along the card's top edge */
+	:scope .sf-col[data-role^='omp.editor'] > .sf-meter[data-role='omp.composer.context'] {
+		--ctx-bud-x: calc(var(--bud-at) - 28px);
+		position: absolute;
+		left: 28px;
+		right: 28px;
+		top: -11.5px;
+		width: auto;
+		margin: 0;
+	}
+
+	/* Reset Console's inner box, width/margin, and prompt prefix */
+	:scope
+		.sf-col[data-role^='omp.editor']
+		> :is(
+			[data-role='omp.composer.focus'],
+			[data-role='omp.composer.line'],
+			.sf-editor,
+			[data-role='omp.composer.chips']
+		) {
+		width: auto;
+		margin-left: 0;
+	}
+	:scope .sf-col[data-role^='omp.editor'] > :is([data-role='omp.composer.line'], .sf-editor) {
+		gap: 10px;
+		align-items: flex-start;
+		min-height: 0;
+		margin-bottom: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-col[data-role='omp.editor.btw'] > :is([data-role='omp.composer.line'], .sf-editor) {
+		box-shadow: none;
+	}
+	:scope [data-role='omp.composer.line'] {
+		flex-wrap: wrap;
+		row-gap: 10px;
+	}
+	:scope [data-role='omp.composer.line'] > .sf-editor {
+		flex: 1 1 0;
+		min-width: 60%;
+	}
+	:scope [data-role='omp.composer.tail'] {
+		flex: 1 1 100%;
+		min-height: 32px;
+		margin-left: 0;
+		gap: 6px;
+	}
+
+	/* Editor typography, placeholder, and thin Reader caret */
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor {
+		--sf-lh: 22px;
+		min-height: 22px;
+		gap: 0;
+		align-items: stretch;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font:
+			14px/22px var(--sans),
+			'Ioskeley Mono Term';
+		letter-spacing: -0.006em;
+	}
+	:scope.sf-fresh:not(.sf-folded) .sf-col[data-role^='omp.editor'] .sf-editor {
+		min-height: 66px;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor::before {
+		content: none;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor.code {
+		font: 13px/22px var(--tv-font, var(--mono));
+		letter-spacing: 0;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-ed-ph {
+		color: var(--t3);
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor.empty :is(.sf-ed-ph, .sf-ed-ghost) {
+		margin-left: 0;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-caret {
+		width: 2px;
+		line-height: normal;
+		border-radius: 1px;
+		background: var(--tv-cur, var(--accent));
+		opacity: 0.3;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor.focused .sf-caret {
+		opacity: 1;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor[data-mode='normal'] .sf-caret,
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor[data-mode='visual'] .sf-caret {
+		width: var(--sf-cw, 0.6em);
+		line-height: inherit;
+		border-radius: 2px;
+		opacity: 0.5;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor[data-mode='visual'] .sf-caret {
+		background: var(--warn-mark, var(--warn));
+	}
+
+	/* Focus breadcrumb bar */
+	:scope .sf-col[data-role^='omp.editor'] > [data-role='omp.composer.focus'] {
+		height: 32px;
+		margin: -3px -6px 0;
+		padding: 0 0 8px 6px;
+		box-shadow: inset 0 -1px 0 var(--l1);
+		font: 500 12px/1 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+	}
+	:scope .sf-text[data-role='omp.composer.agent'] {
+		height: 20px;
+		padding: 0 8px;
+		border-radius: 999px;
+		font: 550 12px/20px var(--sans);
+		color: var(--warn-ink);
+		background: var(--warn-tint);
+		box-shadow: inset 0 0 0 1px var(--warn-border);
+	}
+	:scope .sf-row[data-role='omp.composer.exit'] {
+		height: 20px;
+		padding: 0 8px 0 3px;
+		border-radius: 999px;
+	}
+	:scope .sf-row[data-role='omp.composer.exit']:hover {
+		background: var(--fill-3);
+		color: var(--t1);
+	}
+
+	/* Attachment chips (restore rounded 44px chips over Console ASCII boxes) */
+	:scope .sf-col[data-role^='omp.editor'] > [data-role='omp.composer.chips'] {
+		order: 0;
+		gap: 6px;
+		margin-bottom: 0;
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] {
+		display: grid;
+		grid-template-columns: auto auto;
+		grid-template-rows: 1fr 1fr;
+		column-gap: 9px;
+		align-items: center;
+		width: auto;
+		max-width: 220px;
+		height: 44px;
+		padding: 4px 12px 4px 4px;
+		border-radius: 10px;
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		color: var(--t1);
+	}
+	:scope .sf-card[data-role='omp.composer.chip'].sf-act:hover {
+		background: var(--fill-3);
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-head {
+		display: flex;
+		grid-column: 2;
+		grid-row: 1;
+		align-self: end;
+		height: auto;
+		min-height: 0;
+		padding: 0;
+		font:
+			600 12px/15px var(--sans),
+			'Ioskeley Mono Term';
+		letter-spacing: -0.003em;
+		color: var(--t1);
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-head::before,
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-head::after,
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > .sf-text:nth-child(2)::before,
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > .sf-text:nth-child(2)::after {
+		content: none;
+		display: none;
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > :first-child {
+		grid-column: 1;
+		grid-row: 1 / 3;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 7px;
+		background: var(--fill-2);
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > :nth-child(2) {
+		display: block;
+		grid-column: 2;
+		grid-row: 2;
+		align-self: start;
+		height: auto;
+		padding: 0;
+		font: 12px/15px var(--sans);
+		color: var(--t4);
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] .sf-img-frame {
+		max-width: 36px;
+		max-height: 36px;
+		border-radius: 7px;
+	}
+
+	/* Reader composer bottom bar & controls */
+	:scope .sf-row[data-role='omp.composer.bar'] {
+		align-items: center;
+		height: auto;
+		min-height: 32px;
+		gap: 6px;
+		margin: 2px -2px 0 -8px;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: 12px/1 var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-row[data-role='omp.composer.bar'] > .sf-brand {
+		display: none;
+	}
+	:scope .sf-attach {
+		--sf-attach: 28px;
+		width: var(--sf-attach);
+		height: var(--sf-attach);
+		border-radius: 999px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+		color: var(--t2);
+	}
+	:scope .sf-attach .ico {
+		width: 14px;
+		height: 14px;
+	}
+	:scope .sf-attach:hover {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l3);
+		color: var(--t1);
+	}
+	:scope .sf-attach:active {
+		background: var(--fill-3);
+		scale: 0.97;
+	}
+	:scope
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		) {
+		display: inline-flex;
+		align-items: center;
+		flex: none;
+		height: 28px;
+		gap: 6px;
+		padding: 0 12px 0 10px;
+		border-radius: 999px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+		font: 500 13px/1 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t2);
+		white-space: pre;
+	}
+	:scope [data-role='omp.composer.thinking'] {
+		margin-right: auto;
+	}
+	:scope [data-role='omp.composer.thinking'] > span:first-child {
+		width: auto;
+		overflow: visible;
+	}
+	:scope [data-role='omp.composer.thinking'] > span:first-child::before {
+		content: none;
+	}
+	:scope .sf-row[data-role='omp.composer.model'] {
+		flex: 0 1 auto;
+		gap: 6px;
+		padding: 0 9px 0 10px;
+		color: var(--t1);
+	}
+	:scope [data-role='omp.composer.model'] > .sf-icon,
+	:scope [data-role='omp.composer.model'] > .sf-icon .ico,
+	:scope .sf-effort[data-role='omp.composer.model.effort'] {
+		width: 13px;
+		height: 13px;
+	}
+	:scope [data-role='omp.composer.model'] > .sf-icon:first-child {
+		color: var(--t3);
+	}
+	:scope [data-role='omp.composer.model'] > .sf-icon:last-child,
+	:scope [data-role='omp.composer.model'] > .sf-icon:last-child .ico {
+		width: 12px;
+		height: 12px;
+		color: var(--t3);
+	}
+	:scope
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		):hover {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l3);
+		color: var(--t1);
+	}
+	:scope
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		):active {
+		background: var(--fill-3);
+		scale: 0.97;
+	}
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.rate'] {
+		margin-left: 6px;
+		padding: 0;
+		box-shadow: none;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] {
+		height: 28px;
+		font: 12px/1 var(--sans);
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] .sf-seg {
+		height: 22px;
+		gap: 4px;
+		padding: 0 5px;
+		border-radius: 6px;
+		box-shadow: none;
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] .sf-seg-t {
+		font: 12px/1 var(--sans);
+	}
+	:scope .sf-place,
+	:scope .sf-tags {
+		height: 28px;
+		padding: 0 5px;
+		border-radius: 6px;
+		font: 12px/1 var(--sans);
+	}
+	:scope .sf-place > .ico {
+		margin-right: 4px;
+	}
+	:scope .sf-tags > :is(.sf-profile, .sf-pull) {
+		border-radius: 6px;
+	}
+	:scope [data-role='omp.composer.usage'] {
+		padding: 0 6px 0 4px;
+		box-shadow: none;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.send'] {
+		margin-left: auto;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.send']:hover {
+		background: none;
+	}
+	:scope [data-role='omp.composer.send'] .kbd {
+		width: 32px;
+		min-width: 32px;
+		height: 32px;
+		padding: 0;
+		border-radius: 50%;
+		font-size: 13px;
+		color: var(--t1);
+		background: var(--fill-3);
+		box-shadow: none;
+	}
+	:scope [data-role='omp.composer.send']:hover .kbd {
+		color: rgb(from var(--bg-2) r g b/1);
+		background: var(--t1);
+	}
+	:scope [data-role='omp.composer.send']:active .kbd {
+		scale: 0.95;
+	}
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.stop'],
+	:scope [data-role='omp.composer.stop'] {
+		position: relative;
+		flex: none;
+		width: 32px;
+		height: 32px;
+		margin-left: auto;
+		padding: 0;
+		overflow: hidden;
+		border-radius: 50%;
+		font-size: 0;
+		color: transparent;
+		background: var(--t1);
+		box-shadow: none;
+	}
+	:scope [data-role='omp.composer.stop']::before {
+		content: '';
+		position: absolute;
+		left: 11px;
+		top: 11px;
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+		background: rgb(from var(--bg-2) r g b/1);
+	}
+	:scope [data-role='omp.composer.stop']:hover {
+		background: var(--t2);
+		color: transparent;
+	}
+	:scope [data-role='omp.composer.stop']:active {
+		scale: 0.95;
+	}
+	:scope [data-role='omp.composer.skip'] {
+		position: relative;
+		flex: none;
+		width: 32px;
+		height: 32px;
+		margin-left: auto;
+		padding: 0;
+		border-radius: 50%;
+		font-size: 0;
+		color: transparent;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--warn-ring);
+	}
+	:scope [data-role='omp.composer.skip']::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		width: 10px;
+		height: 10px;
+		margin: auto;
+		background: var(--warn);
+		clip-path: polygon(
+			0 0,
+			6.5px 5px,
+			0 10px,
+			0 0,
+			7.5px 0,
+			10px 0,
+			10px 10px,
+			7.5px 10px,
+			7.5px 0
+		);
+	}
+	:scope [data-role='omp.composer.skip']:hover {
+		background: var(--fill-2);
+	}
+
+	/* Folded caption & compact bar */
+	:scope .sf-caption {
+		left: 8px;
+		top: 50%;
+		margin-top: -8px;
+		gap: 10px;
+		font: 500 13px/16px var(--sans);
+		letter-spacing: -0.006em;
+		color: var(--t2);
+	}
+	:scope .sf-caption-name {
+		padding: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-caption-draft {
+		padding: 0;
+		font: 400 12px/16px var(--sans);
+		color: var(--t3);
+	}
+	:scope.sf-folded .sf-row[data-role='omp.composer.bar'] {
+		min-height: 24px;
+		margin: 0 -2px 0 -8px;
+	}
+	:scope.sf-folded .sf-attach {
+		height: 24px;
+	}
+	:scope.sf-folded
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		),
+	:scope.sf-folded .sf-row[data-role='omp.composer.dictation'],
+	:scope.sf-folded :is(.sf-place, .sf-tags),
+	:scope.sf-folded [data-role='omp.composer.stop'],
+	:scope.sf-folded [data-role='omp.composer.skip'],
+	:scope.sf-folded [data-role='omp.composer.send'] .kbd,
+	:scope.sf-folded .sf-status[data-role='omp.composer.extras'] {
+		height: 24px;
+	}
+
+	/* Subtle centered status strip under dock if shown */
+	:scope .sf-status[data-role='omp.status'] {
+		height: 20px;
+		margin: 0 16px 8px;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		font: 12px/1 var(--sans);
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-st-row {
+		justify-content: center;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-st-r {
+		margin-left: 0;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg {
+		height: 20px;
+		gap: 5px;
+		padding: 0 7px;
+		border-radius: 4px;
+		background: none;
+		box-shadow: none;
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg:hover {
+		background: none;
+		box-shadow: none;
+		color: var(--t2);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg-t {
+		font: 12px/1 var(--sans);
+		font-weight: 400;
+	}
+}
+
+/* Match Reader's smooth bottom fade & blur behind the floating dock instead of Console's hard clip. */
+.tv:has(> .tv-dock > .sf-dock.sf-chat-console) .tv-blocks {
+	bottom: var(--tv-py, 0px);
+}
+
+.sf-dock.sf-chat-console::before {
+	content: '';
+	position: absolute;
+	inset: 0 calc(0px - var(--tv-px, 0px)) calc(0px - var(--tv-py, 0px));
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(
+		to bottom,
+		transparent 0,
+		rgb(from var(--tv-bg, #0c0c0c) r g b / 78%) 34px,
+		rgb(from var(--tv-bg, #0c0c0c) r g b / 90%) 85%,
+		var(--tv-bg, #0c0c0c) 100%
+	);
+	backdrop-filter: blur(5px);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 32px);
+}
