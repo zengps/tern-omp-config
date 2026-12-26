@@ -877,3 +877,10 @@
 	backdrop-filter: blur(5px);
 	mask-image: linear-gradient(to bottom, transparent 0, #000 32px);
 }
+
+/* Keep the tab bar focused on navigation: hide split controls and scrollback search. */
+#tabbar .tb-tools > button.icon-btn:nth-of-type(3),
+#tabbar .tb-tools > button.icon-btn:nth-of-type(4),
+#tabbar .tb-tools > button.icon-btn.tb-find {
+	display: none;
+}
